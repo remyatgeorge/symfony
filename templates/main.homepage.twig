@@ -7,13 +7,13 @@
 
 <div>
     <p>
-        Number of ships: {{ starShipCount }}
+        Browse through {{ starShipCount|length * 10 }} starships!
     </p>
 </div>
 
 <div>
 
-{% if starShipCount >900 %}
+{% if starShipCount|length > 2  %}
       <p>
           {# Do you think "shiploads" will pass the legal team? #}
             That's a shiploads of ships!
@@ -26,7 +26,13 @@
     <table border=1>
  <tr>
             <th>Name</th>
-            <td>{{ myShip.name }}</td>
+            <td>
+                <a href= "{{ path('app_starship_show', {
+                    id: myShip.id
+                }) }}">
+                    {{ myShip.name }}
+                </a>
+            </td>
         </tr>
         <tr>
             <th>Class</th>

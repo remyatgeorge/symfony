@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Controller;
+
+use App\Repository\StarshipRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+class StarshipController extends AbstractController
+{
+    #[Route('/starships/{id<\d+>}', "app_starship_show")]
+    public function show(int $id, StarshipRepository $starshipRepository): Response
+    {
+        $starships = $starshipRepository->find($id);
+        if (!$starships) {
+            throw $this->createNotFoundException('Starship not found');
+        }
+
+        return $this->render('starship/starship.html.twig', [
+            'starship'=> $starships
+            ]);
+    }
+
+}
