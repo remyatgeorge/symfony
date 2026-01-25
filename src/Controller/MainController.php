@@ -17,8 +17,8 @@ class MainController extends AbstractController
 
 
 
-        return $this->render('main.homepage.twig', [
-            'starShipCount' => $starships,
+        return $this->render('main/homepage.html.twig', [
+            'ships' => $starships,
              'myShip' => $starships[array_rand($starships)]
         ]);
     }
