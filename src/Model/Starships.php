@@ -8,7 +8,7 @@ class Starships
     private int $id,
     private string $name,
     private string $captain,
-    private string $status,
+    private StarshipStatusEnum $status,
     private string $class)
     {
     }    
@@ -29,7 +29,7 @@ class Starships
 
     public function getStatus(): string
     {
-        return $this->status;   
+        return $this->status->value;   
     }
      
     public function getClass(): string

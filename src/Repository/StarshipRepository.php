@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Model\StarshipStatusEnum;
 use Psr\Log\LoggerInterface;
 use App\Model\Starships;
 
@@ -21,21 +22,21 @@ class StarshipRepository
             1,  
             'USS LeafyCruiser (NCC-0001)',
             'Jean-Luc Pickles',
-            'taken over by Q',
+            StarshipStatusEnum::IN_PROGRESS,
             'Garden'
             ),
             new Starships(
                 2,
                 'USS Espresso (NCC-1234-C)',
                 'James T. Quick!',
-                'repaired',
+                StarshipStatusEnum::COMPLETED,
                 'Latte',
             ),
             new Starships(
                 3,
                 'USS Wanderlust (NCC-2024-W)',
                 'Kathryn Journeyway',
-                'under construction',
+                StarshipStatusEnum::WAITING,
                 'Delta Tourist'
             )];
     }
