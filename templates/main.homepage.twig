@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+{% block title %}Starshop: Beam up some parts!{% endblock %}
+ {% block body %}
+<h1  class="text-4xl">
+    Starshop : your monopoly-busting option for Starship parts!
+</h1>
+
+<div>
+    <p>
+        Browse through {{ starShipCount|length * 10 }} starships!
+    </p>
+</div>
+
+<div>
+
+{% if starShipCount|length > 2  %}
+      <p>
+          {# Do you think "shiploads" will pass the legal team? #}
+            That's a shiploads of ships!
+        </p>
+{% endif %}
+
+</div>
+
+<div>
+    <table border=1>
+ <tr>
+            <th>Name</th>
+            <td>
+                <a href= "{{ path('app_starship_show', {
+                    id: myShip.id
+                }) }}">
+                    {{ myShip.name }}
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <th>Class</th>
+            <td>{{ myShip.class }}</td>
+        </tr>
+        <tr>
+            <th>Captain</th>
+            <td>{{ myShip.captain|upper }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ myShip.status }}</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
