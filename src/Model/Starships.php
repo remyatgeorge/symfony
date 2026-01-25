@@ -29,6 +29,11 @@ class Starships
 
     public function getStatus(): string
     {
+        return $this->status;   
+    }
+
+    public function getStatusString(): string
+    {
         return $this->status->value;   
     }
      
