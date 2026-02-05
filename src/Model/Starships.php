@@ -27,14 +27,14 @@ class Starships
         return $this->captain;
     }
 
-    public function getStatus(): string
+    public function getStatus(): StarshipStatusEnum
     {
         return $this->status;   
     }
 
-    public function getStatusString(): string
+    public function getStatusString(): StarshipStatusEnum
     {
-        return $this->status->value;   
+        return $this->status;   
     }
      
     public function getClass(): string
