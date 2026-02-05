@@ -17,8 +17,8 @@ class StarshipController extends AbstractController
             throw $this->createNotFoundException('Starship not found');
         }
 
-        return $this->render('starship/starship.html.twig', [
-            'starship'=> $starships
+        return $this->render('starship/show.html.twig', [
+            'ship'=> $starships
             ]);
     }
 

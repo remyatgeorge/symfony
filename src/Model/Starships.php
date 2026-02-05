@@ -32,9 +32,18 @@ class Starships
         return $this->status;   
     }
 
-    public function getStatusString(): StarshipStatusEnum
+    public function getStatusString(): string
     {
-        return $this->status;   
+        return $this->status->value;   
+    }
+
+    public function getStatusImageFilename(): string
+    {
+        return match ($this->status) {
+            StarshipStatusEnum::IN_PROGRESS => 'images/status-in-progress.png',
+            StarshipStatusEnum::WAITING => 'images/status-waiting.png',
+            StarshipStatusEnum::COMPLETED => 'images/status-complete.png'
+        };
     }
      
     public function getClass(): string
